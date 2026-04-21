@@ -31,6 +31,10 @@ contract DiplomaSystem {
     mapping(address => Student) public students;
     mapping(bytes32 => Diploma) public diplomas;
 
+
+    address[] schoolAddressList ;
+    
+
     // Sự kiện để Frontend bắt thông tin
     event SchoolAdded(address indexed schoolWallet, string name);
     event StudentRegistered(address indexed studentWallet, string studentCode);
@@ -57,9 +61,17 @@ contract DiplomaSystem {
 
     // 1. Quản lý Trường học (Dành cho Admin)
     function addSchool(address _schoolWallet, string memory _name) public onlyAdmin {
-        schools[_schoolWallet] = School(_schoolWallet, _name, true);
-        emit SchoolAdded(_schoolWallet, _name);
+    // Kiểm tra xem trường đã tồn tại trong danh sách chưa (để tránh push trùng)
+    // Nếu wallet này chưa từng được lưu (name rỗng), thì mới push vào mảng
+    if (bytes(schools[_schoolWallet].name).length == 0) {
+        schoolAddressList.push(_schoolWallet);
     }
+
+    // Cập nhật thông tin mapping
+    schools[_schoolWallet] = School(_schoolWallet, _name, true);
+    
+    emit SchoolAdded(_schoolWallet, _name);
+}
 
     function updateSchoolStatus(address _schoolWallet, bool _status) public onlyAdmin {
         schools[_schoolWallet].isActive = _status;
@@ -122,5 +134,12 @@ contract DiplomaSystem {
             schools[dip.school].name,
             dip.issueDate
         );
+    }
+
+    // Get the list of school addresses
+    function getSchoolAddressList ( ) public view returns (address[] memory) {
+       
+        return schoolAddressList;
+    
     }
 }
