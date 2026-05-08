@@ -30,6 +30,9 @@ contract DiplomaSystem {
     mapping(address => School) public schools;
     mapping(address => Student) public students;
     mapping(bytes32 => Diploma) public diplomas;
+    mapping(string => bytes32) public idToDiploma;
+    mapping (string => address) public codeToString;
+    mapping(string => bool) public isCodeStudent;
 
 
     address[] schoolAddressList ;
@@ -63,17 +66,23 @@ contract DiplomaSystem {
     function addSchool(address _schoolWallet, string memory _name) public onlyAdmin {
     // Kiểm tra xem trường đã tồn tại trong danh sách chưa (để tránh push trùng)
     // Nếu wallet này chưa từng được lưu (name rỗng), thì mới push vào mảng
-    if (bytes(schools[_schoolWallet].name).length == 0) {
-        schoolAddressList.push(_schoolWallet);
-    }
+
+    require(bytes(schools[_schoolWallet].name).length == 0, "Truong da ton tai" );    
+    require(_schoolWallet != address(0), "thieu dia chi vi");
 
     // Cập nhật thông tin mapping
     schools[_schoolWallet] = School(_schoolWallet, _name, true);
+    schoolAddressList.push(_schoolWallet);
     
     emit SchoolAdded(_schoolWallet, _name);
 }
 
     function updateSchoolStatus(address _schoolWallet, bool _status) public onlyAdmin {
+        require(
+            bytes(schools[_schoolWallet].name).length > 0,
+            "Truong khong ton tai"
+        );
+
         schools[_schoolWallet].isActive = _status;
     }
 
@@ -81,14 +90,26 @@ contract DiplomaSystem {
     // Sinh viên cần tồn tại trên hệ thống trước khi nhận bằng
     function registerStudent(address _studentWallet, string memory _studentCode) public onlyActiveSchool {
         require(!students[_studentWallet].exists, "Sinh vien da ton tai");
+         require(!isCodeStudent[_studentCode] , "Ma sinh vien da ton tai");
+         require(_studentWallet != address(0), "thieu dia chi vi sinh vien");
+
         students[_studentWallet] = Student(_studentCode, _studentWallet, true);
+        codeToString[_studentCode] = _studentWallet; // Map student code to wallet address]
+        isCodeStudent[_studentCode] = true;
+
         emit StudentRegistered(_studentWallet, _studentCode);
     }
 
     // 3. Cấp bằng (Dành cho Trường học)
-    function issueDiploma(bytes32 _diplomaHash, address _studentWallet) public onlyActiveSchool {
+    function issueDiploma(bytes32 _diplomaHash, address _studentWallet , string memory _studentCode) public onlyActiveSchool {
         require(students[_studentWallet].exists, "Sinh vien chua duoc dang ky tren he thong");
         require(diplomas[_diplomaHash].issueDate == 0, "Ma hash bang da ton tai");
+        require(idToDiploma[_studentCode] == bytes32(0), "Sinh vien da nhan bang");
+
+        require(codeToString[_studentCode] == _studentWallet, "Ma sinh vien khong khop voi dia chi vi");
+    
+
+        idToDiploma[_studentCode] = _diplomaHash;
 
         diplomas[_diplomaHash] = Diploma({
             diplomaHash: _diplomaHash,
@@ -101,14 +122,25 @@ contract DiplomaSystem {
         emit DiplomaIssued(_diplomaHash, _studentWallet, msg.sender);
     }
 
+
+    //tra cuu
+    function getDiplomaByStudentId(string memory _studentCode) public view returns (Diploma memory){
+        bytes32 hash = idToDiploma[_studentCode];
+        require(diplomas[hash].issueDate != 0, "Khong tim thay bang"); // Kiem tra bang co ton tai hay khong);
+        return diplomas[hash];
+    }
+
     // 4. Thu hồi bằng (Dành cho Admin hoặc chính Trường đã cấp)
     function revokeDiploma(bytes32 _diplomaHash) public {
+        
         Diploma storage dip = diplomas[_diplomaHash];
         require(
             msg.sender == admin || msg.sender == dip.school,
             "Khong co quyen thu hoi"
         );
         require(dip.issueDate != 0, "Bang khong ton tai");
+        require(!dip.isRevoked, "Bang da bi thu hoi");
+
         
         dip.isRevoked = true;
         emit DiplomaRevoked(_diplomaHash);
@@ -142,4 +174,13 @@ contract DiplomaSystem {
         return schoolAddressList;
     
     }
+
+    function getSchool (address _wallet) public view returns ( School memory ) {
+        return schools[_wallet];
+    }
+
+     function getStudentl (address _wallet) public view returns ( Student memory ) {
+        return students[_wallet];
+    }
+
 }

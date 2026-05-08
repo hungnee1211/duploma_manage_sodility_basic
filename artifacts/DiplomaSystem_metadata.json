@@ -120,6 +120,25 @@
 			{
 				"inputs": [
 					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"name": "codeToString",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
 						"internalType": "bytes32",
 						"name": "",
 						"type": "bytes32"
@@ -157,6 +176,88 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_studentCode",
+						"type": "string"
+					}
+				],
+				"name": "getDiplomaByStudentId",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bytes32",
+								"name": "diplomaHash",
+								"type": "bytes32"
+							},
+							{
+								"internalType": "address",
+								"name": "student",
+								"type": "address"
+							},
+							{
+								"internalType": "address",
+								"name": "school",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "issueDate",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bool",
+								"name": "isRevoked",
+								"type": "bool"
+							}
+						],
+						"internalType": "struct DiplomaSystem.Diploma",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_wallet",
+						"type": "address"
+					}
+				],
+				"name": "getSchool",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "address",
+								"name": "wallet",
+								"type": "address"
+							},
+							{
+								"internalType": "string",
+								"name": "name",
+								"type": "string"
+							},
+							{
+								"internalType": "bool",
+								"name": "isActive",
+								"type": "bool"
+							}
+						],
+						"internalType": "struct DiplomaSystem.School",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "getSchoolAddressList",
 				"outputs": [
@@ -164,6 +265,80 @@
 						"internalType": "address[]",
 						"name": "",
 						"type": "address[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_wallet",
+						"type": "address"
+					}
+				],
+				"name": "getStudentl",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "studentCode",
+								"type": "string"
+							},
+							{
+								"internalType": "address",
+								"name": "wallet",
+								"type": "address"
+							},
+							{
+								"internalType": "bool",
+								"name": "exists",
+								"type": "bool"
+							}
+						],
+						"internalType": "struct DiplomaSystem.Student",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"name": "idToDiploma",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"name": "isCodeStudent",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
 					}
 				],
 				"stateMutability": "view",
@@ -180,6 +355,11 @@
 						"internalType": "address",
 						"name": "_studentWallet",
 						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "_studentCode",
+						"type": "string"
 					}
 				],
 				"name": "issueDiploma",
@@ -357,11 +537,11 @@
 	},
 	"sources": {
 		"contracts/student.sol": {
-			"keccak256": "0xccdec6ae41290ecd62c7c02a042c4e4e2779c3f8d397450d08d6bb95fa7ea267",
+			"keccak256": "0x9a0878decb86d01215cdfa4a97d687a6b2ea033f87a8a05a097b3517a3895554",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://b284c73d4275005d9270c63d5254560a228206747da257c602c3b7273165a8f6",
-				"dweb:/ipfs/QmPYDW3v3ADDpRXoixg9Go3WTPJ622wooaqreQ8UbNFyLJ"
+				"bzz-raw://ae949783a32524d302b6956eda236b45d270a6cb7e48c05f6ece59b8bbff304f",
+				"dweb:/ipfs/QmcrxtqxxQfjHRb49DFtbpjKLbUSsjxSB6DbtXrhh5VgDW"
 			]
 		}
 	},
