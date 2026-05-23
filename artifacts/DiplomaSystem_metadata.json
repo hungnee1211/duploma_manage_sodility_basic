@@ -81,6 +81,12 @@
 						"internalType": "string",
 						"name": "studentCode",
 						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "studentName",
+						"type": "string"
 					}
 				],
 				"name": "StudentRegistered",
@@ -288,6 +294,11 @@
 								"type": "string"
 							},
 							{
+								"internalType": "string",
+								"name": "studentName",
+								"type": "string"
+							},
+							{
 								"internalType": "address",
 								"name": "wallet",
 								"type": "address"
@@ -378,6 +389,11 @@
 						"internalType": "string",
 						"name": "_studentCode",
 						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "_studentName",
+						"type": "string"
 					}
 				],
 				"name": "registerStudent",
@@ -443,6 +459,11 @@
 						"type": "string"
 					},
 					{
+						"internalType": "string",
+						"name": "studentName",
+						"type": "string"
+					},
+					{
 						"internalType": "address",
 						"name": "wallet",
 						"type": "address"
@@ -496,6 +517,11 @@
 					},
 					{
 						"internalType": "string",
+						"name": "studentName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
 						"name": "schoolName",
 						"type": "string"
 					},
@@ -537,11 +563,11 @@
 	},
 	"sources": {
 		"contracts/student.sol": {
-			"keccak256": "0x9a0878decb86d01215cdfa4a97d687a6b2ea033f87a8a05a097b3517a3895554",
+			"keccak256": "0xf995fbc2f8694c1cf2732cc886e973b2227d64a1355de4afa0025facbab4ef6f",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://ae949783a32524d302b6956eda236b45d270a6cb7e48c05f6ece59b8bbff304f",
-				"dweb:/ipfs/QmcrxtqxxQfjHRb49DFtbpjKLbUSsjxSB6DbtXrhh5VgDW"
+				"bzz-raw://20d95ea5a2ba491ce9a7dbfbbb2edcb5776752579b722c58e1200a783eaca698",
+				"dweb:/ipfs/QmfFwutKLtuSeerfDK9WQrpV4LCjb3Cud7HNADwWocyEg5"
 			]
 		}
 	},
